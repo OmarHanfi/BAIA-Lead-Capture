@@ -104,12 +104,27 @@ export function initValidation(form) {
     return firstInvalid;
   }
 
-  // Show or clear the general form alert with text in the active language.
+  // Show or clear the general form alert, expanding it smoothly when it opens.
   function showAlert(key) {
     alertKey = key;
     if (!alert) return;
+
+    const wasHidden = alert.hidden;
     alert.hidden = !key;
     alert.textContent = key ? translate(key) : "";
+
+    if (!key || !wasHidden) return;
+    alert.scrollIntoView({ block: "nearest" });
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const height = alert.offsetHeight;
+    alert.animate(
+      [
+        { maxHeight: "0px", paddingTop: "0px", paddingBottom: "0px", opacity: 0, transform: "translateY(-4px)" },
+        { maxHeight: `${height}px`, paddingTop: "12px", paddingBottom: "12px", opacity: 1, transform: "translateY(0)" },
+      ],
+      { duration: 240, easing: "cubic-bezier(0.22, 1, 0.36, 1)" },
+    );
   }
 
   // Lock the submit button while the request runs and show the sending label.
@@ -145,10 +160,9 @@ export function initValidation(form) {
     event.preventDefault();
     if (isSending) return;
 
-    showAlert("");
-
     const firstInvalid = validateAll();
     if (firstInvalid) {
+      showAlert("");
       firstInvalid.focus();
       return;
     }
@@ -159,10 +173,10 @@ export function initValidation(form) {
     if (errorKey) {
       setSending(false);
       showAlert(errorKey);
-      alert?.scrollIntoView({ block: "nearest" });
       return;
     }
 
+    showAlert("");
     setSending(false);
     showSuccess();
   });

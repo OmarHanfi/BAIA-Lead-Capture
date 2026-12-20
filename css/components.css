@@ -176,6 +176,7 @@
 }
 
 .form__alert {
+  overflow: hidden;
   padding: 12px 16px;
   border-radius: 12px;
   background-color: var(--field-bg);
@@ -187,7 +188,6 @@
 .field {
   display: flex;
   flex-direction: column;
-  gap: 6px;
 }
 
 .field__box {
@@ -212,6 +212,7 @@
   box-shadow: 0 0 0 1000px var(--field-bg) inset;
   outline: 2px solid transparent;
   outline-offset: 0;
+  transition: outline-color 0.16s ease;
 }
 
 .field__control--textarea {
@@ -295,15 +296,32 @@
   pointer-events: none;
 }
 
+.field__message-wrap {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transform: translateY(-4px);
+  transition:
+    grid-template-rows 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    margin-top 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.16s ease,
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.field.is-invalid .field__message-wrap {
+  grid-template-rows: 1fr;
+  margin-top: 6px;
+  opacity: 1;
+  transform: translateY(0);
+}
+
 .field__message {
+  min-height: 0;
+  overflow: hidden;
   padding-inline: 16px;
   color: var(--danger);
   font-size: 0.8125rem;
   line-height: 1.4;
-}
-
-.field__message:empty {
-  display: none;
 }
 
 .field.is-invalid .field__control {
@@ -317,11 +335,30 @@
 
 .field.is-invalid .field__icon {
   display: block;
+  animation: icon-in 0.18s ease-out;
+}
+
+@keyframes icon-in {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .field__label {
+  .field__control,
+  .field__label,
+  .field__message-wrap {
     transition: none;
+  }
+
+  .field.is-invalid .field__icon {
+    animation: none;
   }
 }
 
