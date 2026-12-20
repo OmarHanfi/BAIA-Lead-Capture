@@ -1,6 +1,5 @@
 /*
-  Handles form behavior.
-  Starts with the custom vertical resize handle on the message box.
+  Handles the custom vertical resize handle on the message box.
 */
 
 // Connect the pointer drag on the message resize handle.

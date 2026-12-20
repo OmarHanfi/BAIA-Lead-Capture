@@ -81,3 +81,19 @@
     min-height: 520px;
   }
 }
+
+/* Keep the two-column layout compact on smaller desktops so the title stays two lines. */
+@media (min-width: 960px) and (max-width: 1279.98px) {
+  .page {
+    grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+    column-gap: 40px;
+  }
+
+  .panel {
+    padding: 40px 36px;
+  }
+
+  .panel__title {
+    font-size: clamp(2.125rem, 3.6vw, 2.75rem);
+  }
+}

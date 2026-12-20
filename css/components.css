@@ -194,6 +194,7 @@
   position: relative;
 }
 
+/* Fields stay white in both themes, so keep their native autofill colors in the light scheme. */
 .field__control {
   display: block;
   width: 100%;
@@ -203,6 +204,7 @@
   border-radius: var(--radius-field);
   background-color: var(--field-bg);
   color: var(--field-ink);
+  color-scheme: light;
   font-size: 1rem;
   line-height: 24px;
   caret-color: var(--field-focus);

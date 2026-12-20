@@ -10,6 +10,11 @@ const messagesCache = new Map();
 let activeMessages = {};
 let applyRequest = 0;
 
+// Return the active translation for a key, or an empty string until it loads.
+export function translate(key) {
+  return typeof activeMessages[key] === "string" ? activeMessages[key] : "";
+}
+
 // Pick the first supported language from the browser preferences, otherwise English.
 function detectLanguage() {
   const preferences = Array.isArray(navigator.languages) && navigator.languages.length > 0
@@ -37,7 +42,7 @@ async function loadMessages(language) {
   return messages;
 }
 
-// Copy translated strings into the page text, title and meta description.
+// Copy translated strings into the page text, title, meta description and labels.
 function applyMessages(language, messages) {
   activeMessages = messages;
   document.documentElement.lang = language;
@@ -45,6 +50,11 @@ function applyMessages(language, messages) {
   for (const element of document.querySelectorAll("[data-i18n]")) {
     const key = element.dataset.i18n;
     if (typeof messages[key] === "string") element.textContent = messages[key];
+  }
+
+  for (const element of document.querySelectorAll("[data-i18n-aria-label]")) {
+    const key = element.dataset.i18nAriaLabel;
+    if (typeof messages[key] === "string") element.setAttribute("aria-label", messages[key]);
   }
 
   if (typeof messages["meta.title"] === "string") {
@@ -55,6 +65,8 @@ function applyMessages(language, messages) {
   if (description && typeof messages["meta.description"] === "string") {
     description.setAttribute("content", messages["meta.description"]);
   }
+
+  document.dispatchEvent(new CustomEvent("localechange"));
 }
 
 // Switch the page to a language, falling back to English if its file fails.
