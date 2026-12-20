@@ -1,0 +1,67 @@
+/*
+  Global design tokens (colors, fonts, spacing) for light and dark mode.
+  Also loads the Roboto font and sets the base styles for the page body and text.
+  Change a color here once and it updates everywhere in the site.
+*/
+
+@font-face {
+  font-family: "Roboto";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("../assets/fonts/roboto-latin.woff2") format("woff2");
+}
+
+:root {
+  color-scheme: light dark;
+
+  --font-sans: "Roboto", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+
+  --bg: #f4f4f2;
+  --ink: #101828;
+  --muted: #667085;
+  --line: #e4e7ec;
+  --surface: #ffffff;
+  --icon-filter: none;
+
+  --panel: #bef264;
+  --panel-ink: #101828;
+  --panel-muted: rgba(16, 24, 40, 0.78);
+
+  --field-bg: #ffffff;
+  --field-ink: #101828;
+  --field-label: #5a6573;
+  --field-focus: #101828;
+  --danger: #b3261e;
+  --btn-bg: #101828;
+  --btn-ink: #ffffff;
+  --btn-hover: #1d2939;
+
+  --radius-panel: 32px;
+  --radius-field: 16px;
+  --radius-tile: 12px;
+  --page-max: 1240px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0c0f14;
+    --ink: #f2f4f7;
+    --muted: #98a2b3;
+    --line: #232b36;
+    --surface: #141b24;
+    --icon-filter: invert(1);
+  }
+}
+
+body {
+  min-height: 100vh;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  color: var(--ink);
+  background-color: var(--bg);
+}
+
+[hidden] {
+  display: none !important;
+}

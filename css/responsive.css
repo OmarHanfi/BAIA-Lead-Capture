@@ -1,0 +1,83 @@
+/*
+  Adds layout changes for bigger screens using min-width media queries.
+  Base styles target mobile first, since most users open the site on a phone.
+  All breakpoints stay in this one file so they are easy to find and edit.
+*/
+
+@media (min-width: 640px) {
+  .page {
+    gap: 24px;
+    padding: 28px 28px 32px;
+  }
+
+  .panel {
+    padding: 40px 36px;
+  }
+
+  .panel__intro {
+    margin-bottom: 28px;
+  }
+
+  .panel__title {
+    font-size: 2.5rem;
+  }
+
+  .panel__subtitle {
+    font-size: 1.0625rem;
+  }
+
+  .success {
+    min-height: 460px;
+  }
+}
+
+@media (min-width: 960px) {
+  .page {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    grid-template-rows: auto 1fr auto;
+    column-gap: 56px;
+    row-gap: 0;
+    min-height: 100svh;
+    padding: 32px;
+  }
+
+  .header {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .panel {
+    grid-column: 2;
+    grid-row: 1 / 4;
+    padding: 48px 52px;
+  }
+
+  .info {
+    grid-column: 1;
+    grid-row: 2;
+    align-self: center;
+  }
+
+  .footer {
+    grid-column: 1;
+    grid-row: 3;
+    margin-top: 0;
+  }
+
+  .panel__intro {
+    margin-bottom: 32px;
+  }
+
+  .panel__title {
+    font-size: 2.875rem;
+  }
+
+  .panel__subtitle {
+    font-size: 1.125rem;
+  }
+
+  .success {
+    min-height: 520px;
+  }
+}

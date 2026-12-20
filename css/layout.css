@@ -1,0 +1,36 @@
+/*
+  Controls the page structure and spacing.
+  Stacks the header, panel, contact info and footer on mobile, then switches to two columns on desktop.
+  Breakpoints for bigger screens live in responsive.css.
+*/
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+  max-width: var(--page-max);
+  min-height: 100vh;
+  margin-inline: auto;
+  padding: 20px 16px 24px;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+}
+
+.info__list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 0;
+  list-style: none;
+}
+
+.footer {
+  margin-top: auto;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
