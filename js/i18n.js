@@ -1,9 +1,9 @@
 /*
   Handles locale detection, translation loading and the language menu.
-  Supported languages are English, Spanish and French; choices are not saved between visits.
+  Supported languages are English, Spanish, French, Hindi and Chinese; choices are not saved between visits.
 */
 
-const SUPPORTED_LANGUAGES = ["en", "es", "fr"];
+const SUPPORTED_LANGUAGES = ["en", "es", "fr", "hi", "zh"];
 const FALLBACK_LANGUAGE = "en";
 const messagesCache = new Map();
 
@@ -117,6 +117,8 @@ export async function initI18n() {
     menu.hidden = false;
     button.setAttribute("aria-expanded", "true");
     if (focusIndex !== null) focusOption(focusIndex);
+    // Short screens scroll the menu, so make sure the checked language is visible.
+    else options.find((option) => option.getAttribute("aria-checked") === "true")?.scrollIntoView({ block: "nearest" });
   }
 
   function closeMenu(returnFocus = false) {

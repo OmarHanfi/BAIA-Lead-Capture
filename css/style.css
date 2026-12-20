@@ -15,7 +15,7 @@
 :root {
   color-scheme: light dark;
 
-  --font-sans: "Roboto", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --font-sans: "Roboto", system-ui, -apple-system, "Segoe UI", "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", "Noto Sans Devanagari", "Nirmala UI", Arial, sans-serif;
 
   --bg: #f4f4f2;
   --ink: #101828;
