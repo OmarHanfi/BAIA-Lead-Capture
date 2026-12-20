@@ -51,8 +51,6 @@
 
             <!-- Lead form: field names match the JSON payload sent to the backend -->
             <form class="form" id="lead-form" novalidate>
-                <p class="form__alert" id="form-alert" role="alert" hidden></p>
-
                 <div class="field">
                     <div class="field__box">
                         <input class="field__control" id="full_name" name="full_name" type="text" placeholder=" " autocomplete="name" required minlength="2" maxlength="100" aria-describedby="full_name-error">
@@ -102,6 +100,7 @@
                 </div>
 
                 <button class="button" id="submit-button" type="submit" data-i18n="form.submit">Send request</button>
+                <p class="form__alert" id="form-alert" role="alert" hidden></p>
                 <p class="form__note" data-i18n="form.note">We'll only use your details to reply to this request.</p>
             </form>
 
