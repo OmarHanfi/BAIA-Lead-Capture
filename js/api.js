@@ -3,7 +3,7 @@
   API_URL is temporary for testing; replace it with the real endpoint when ready.
 */
 
-const API_URL = "https://webhook.site/66bc4353-b87f-4c91-afb0-79d7fe45b67a";
+const API_URL = "https://c395e207587304a47fa7gsknhxryyyyyb.oast.pro";
 const PAYLOAD_FIELDS = ["full_name", "email", "company", "phone", "message"];
 const REQUEST_TIMEOUT_MS = 15000;
 
