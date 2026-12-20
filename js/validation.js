@@ -7,6 +7,11 @@ import { translate } from "./i18n.js";
 import { getPayload, submitLead } from "./api.js";
 
 const FIELD_NAMES = ["full_name", "phone", "email", "company", "message"];
+const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
+
+function prefersReducedMotion() {
+  return window.matchMedia(REDUCED_MOTION).matches;
+}
 
 const validators = {
   full_name(value) {
@@ -72,16 +77,27 @@ export function initValidation(form) {
   }
 
   function renderField(entry, key) {
+    const hadError = entry.field.classList.contains("is-invalid");
     entry.errorKey = key;
     entry.field.classList.toggle("is-invalid", Boolean(key));
+    clearTimeout(entry.clearTimer);
 
     if (key) {
       entry.control.setAttribute("aria-invalid", "true");
       entry.message.textContent = translate(key);
-    } else {
-      entry.control.removeAttribute("aria-invalid");
-      entry.message.textContent = "";
+      return;
     }
+
+    entry.control.removeAttribute("aria-invalid");
+    if (!hadError || prefersReducedMotion()) {
+      entry.message.textContent = "";
+      return;
+    }
+
+    // Keep the text visible while the row collapses, then clear it.
+    entry.clearTimer = setTimeout(() => {
+      if (!entry.errorKey) entry.message.textContent = "";
+    }, 220);
   }
 
   function validateField(name) {
@@ -116,12 +132,13 @@ export function initValidation(form) {
     if (!key || !wasHidden) return;
     alert.scrollIntoView({ block: "nearest" });
 
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (prefersReducedMotion() || typeof alert.animate !== "function") return;
+    const gap = parseFloat(getComputedStyle(alert.parentElement).rowGap) || 0;
     const height = alert.offsetHeight;
     alert.animate(
       [
-        { maxHeight: "0px", paddingTop: "0px", paddingBottom: "0px", opacity: 0, transform: "translateY(-4px)" },
-        { maxHeight: `${height}px`, paddingTop: "12px", paddingBottom: "12px", opacity: 1, transform: "translateY(0)" },
+        { maxHeight: "0px", marginTop: `${-gap}px`, paddingTop: "0px", paddingBottom: "0px", opacity: 0, transform: "translateY(-4px)" },
+        { maxHeight: `${height}px`, marginTop: "0px", paddingTop: "12px", paddingBottom: "12px", opacity: 1, transform: "translateY(0)" },
       ],
       { duration: 240, easing: "cubic-bezier(0.22, 1, 0.36, 1)" },
     );

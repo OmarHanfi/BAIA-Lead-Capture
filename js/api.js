@@ -3,8 +3,9 @@
   API_URL is temporary for testing; replace it with the real endpoint when ready.
 */
 
-const API_URL = "https://httpbin.org/post";
+const API_URL = "https://webhook.site/66bc4353-b87f-4c91-afb0-79d7fe45b67a";
 const PAYLOAD_FIELDS = ["full_name", "email", "company", "phone", "message"];
+const REQUEST_TIMEOUT_MS = 15000;
 
 // Read the form values as trimmed strings with the exact payload keys.
 export function getPayload(form) {
@@ -20,6 +21,8 @@ export function getPayload(form) {
 
 // Post the lead as JSON and return a translation key when the request fails.
 export async function submitLead(payload) {
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
   let response;
 
   try {
@@ -30,9 +33,12 @@ export async function submitLead(payload) {
         "Accept": "application/json",
       },
       body: JSON.stringify(payload),
+      signal: controller.signal,
     });
   } catch {
     return "error.network";
+  } finally {
+    clearTimeout(timeout);
   }
 
   if (!response.ok) return "error.server";
