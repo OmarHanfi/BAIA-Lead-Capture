@@ -1,9 +1,10 @@
 /*
-  Validates lead form fields and shows translated inline errors.
+  Validates the lead form, shows translated inline errors and sends valid data.
   Checks run on submit, on blur for filled fields and on input after an error.
 */
 
 import { translate } from "./i18n.js";
+import { getPayload, submitLead } from "./api.js";
 
 const FIELD_NAMES = ["full_name", "phone", "email", "company", "message"];
 
@@ -51,6 +52,15 @@ export function initValidation(form) {
   if (!form) return;
 
   const entries = new Map();
+  const alert = document.getElementById("form-alert");
+  const submitButton = document.getElementById("submit-button");
+  const intro = document.getElementById("form-intro");
+  const successPanel = document.getElementById("success-panel");
+  const successTitle = document.getElementById("success-title");
+  const sendAnother = document.getElementById("send-another");
+
+  let alertKey = "";
+  let isSending = false;
 
   for (const name of FIELD_NAMES) {
     const control = form.elements.namedItem(name);
@@ -94,18 +104,70 @@ export function initValidation(form) {
     return firstInvalid;
   }
 
-  form.addEventListener("submit", (event) => {
-    event.preventDefault();
+  // Show or clear the general form alert with text in the active language.
+  function showAlert(key) {
+    alertKey = key;
+    if (!alert) return;
+    alert.hidden = !key;
+    alert.textContent = key ? translate(key) : "";
+  }
 
-    const alert = document.getElementById("form-alert");
-    if (alert) {
-      alert.hidden = true;
-      alert.textContent = "";
-    }
+  // Lock the submit button while the request runs and show the sending label.
+  function setSending(sending) {
+    isSending = sending;
+    if (!submitButton) return;
+    submitButton.disabled = sending;
+    submitButton.textContent = translate(sending ? "form.sending" : "form.submit");
+  }
+
+  // Hide the form and show the success panel after a successful request.
+  function showSuccess() {
+    if (intro) intro.hidden = true;
+    form.hidden = true;
+    if (successPanel) successPanel.hidden = false;
+    if (successTitle) successTitle.focus();
+  }
+
+  // Bring back a clean form when the user asks to send another request.
+  function resetForm() {
+    form.reset();
+    for (const entry of entries.values()) renderField(entry, "");
+    if (entries.has("message")) entries.get("message").control.style.height = "";
+    showAlert("");
+    setSending(false);
+    if (successPanel) successPanel.hidden = true;
+    if (intro) intro.hidden = false;
+    form.hidden = false;
+    entries.get("full_name")?.control.focus();
+  }
+
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (isSending) return;
+
+    showAlert("");
 
     const firstInvalid = validateAll();
-    if (firstInvalid) firstInvalid.focus();
+    if (firstInvalid) {
+      firstInvalid.focus();
+      return;
+    }
+
+    setSending(true);
+    const errorKey = await submitLead(getPayload(form));
+
+    if (errorKey) {
+      setSending(false);
+      showAlert(errorKey);
+      alert?.scrollIntoView({ block: "nearest" });
+      return;
+    }
+
+    setSending(false);
+    showSuccess();
   });
+
+  if (sendAnother) sendAnother.addEventListener("click", resetForm);
 
   for (const [name, entry] of entries) {
     entry.control.addEventListener("input", () => {
@@ -121,5 +183,7 @@ export function initValidation(form) {
     for (const entry of entries.values()) {
       if (entry.errorKey) entry.message.textContent = translate(entry.errorKey);
     }
+    if (alertKey) showAlert(alertKey);
+    if (isSending) setSending(true);
   });
 }
