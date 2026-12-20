@@ -22,6 +22,7 @@
   --muted: #667085;
   --line: #e4e7ec;
   --surface: #ffffff;
+  --shadow-menu: 0 8px 24px rgba(16, 24, 40, 0.12);
   --icon-filter: none;
 
   --panel: #bef264;
@@ -50,6 +51,7 @@
     --muted: #98a2b3;
     --line: #232b36;
     --surface: #141b24;
+    --shadow-menu: 0 8px 24px rgba(0, 0, 0, 0.5);
     --icon-filter: invert(1);
   }
 }

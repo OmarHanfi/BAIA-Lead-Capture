@@ -21,9 +21,22 @@
 <body>
     <div class="page">
 
-        <!-- Company logo: text only, replace with the company name or an SVG logo -->
+        <!-- Header: brand link on the left and language switcher on the right -->
         <header class="header">
             <a class="brand" href="/">BAIA</a>
+
+            <!-- Language switcher: JS opens the floating menu and applies the chosen locale -->
+            <div class="lang">
+                <button class="lang__button" id="lang-button" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="lang-menu" aria-label="Change language: English">
+                    <img class="lang__icon" src="assets/icons/language.svg" alt="" width="20" height="20">
+                    <span class="lang__current" id="lang-current">English</span>
+                </button>
+                <div class="lang__menu" id="lang-menu" role="menu" aria-labelledby="lang-button" hidden>
+                    <button class="lang__option" type="button" role="menuitemradio" aria-checked="true" data-lang="en" lang="en">English</button>
+                    <button class="lang__option" type="button" role="menuitemradio" aria-checked="false" data-lang="es" lang="es">Español</button>
+                    <button class="lang__option" type="button" role="menuitemradio" aria-checked="false" data-lang="fr" lang="fr">Français</button>
+                </div>
+            </div>
         </header>
 
         <!-- Main panel: the intro, lead form and success state share this card -->
@@ -81,6 +94,9 @@
                         <textarea class="field__control field__control--textarea" id="message" name="message" rows="4" placeholder=" " required minlength="10" maxlength="1000" aria-describedby="message-error"></textarea>
                         <label class="field__label" for="message" data-i18n="form.message">How can we help?</label>
                         <img class="field__icon" src="assets/icons/error.svg" alt="" width="24" height="24">
+                        <span class="field__resize" data-resize-target="message" aria-hidden="true">
+                            <img src="assets/icons/drag-indicator.svg" alt="" width="20" height="20">
+                        </span>
                     </div>
                     <p class="field__message" id="message-error" aria-live="polite"></p>
                 </div>

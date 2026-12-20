@@ -1,4 +1,6 @@
 {
+  "meta.title": "BAIA — HVAC Repair Request",
+  "meta.description": "Tell us what's going on with your heating or cooling system and our team will get back to you.",
   "hero.titleLine1": "Need HVAC help?",
   "hero.titleLine2": "Tell us what's going on.",
   "hero.subtitle": "Share a few details and our team will get back to you shortly.",
@@ -20,6 +22,7 @@
   "info.area.title": "Service area",
   "info.area.text": "Local area & nearby towns",
   "footer.copyright": "© 2026 BAIA. All rights reserved.",
+  "lang.change": "Change language",
   "error.full_name.required": "Please enter your full name.",
   "error.full_name.min": "Your name must be at least 2 characters.",
   "error.phone.required": "Please enter your phone number.",
