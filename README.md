@@ -69,6 +69,6 @@ assets/           Font, SVG icons and favicon
 
 ## Before Deployment
 
-- Replace the temporary `webhook.site` URL in `js/api.js` with the real API endpoint.
+- Replace the temporary test URL in `js/api.js` with the real API endpoint.
 - Update the sample contact details, working hours and service area in `index.html` and the locale files.
 - Allow the production domain in the API CORS settings.
